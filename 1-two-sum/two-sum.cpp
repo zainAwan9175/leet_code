@@ -6,15 +6,15 @@ public:
         {
             mp[nums[i]]=i;
         }
-        for(int i=0;i<nums.size();i++)
+       
+       for(int i=0;i<nums.size();i++)
+       {
+        int rem=target-nums[i];
+        if(mp.find(rem)!=mp.end()&&mp[rem]!=i)
         {
-            int rem=target-nums[i];
-            if(mp.find(rem)!=mp.end()&& mp[rem]!=i)
-            {
-                return{i,mp[rem]};
-            }
-
+            return{i,mp[rem]};
         }
-        return {};
+       }
+       return {};
     }
 };
