@@ -1,22 +1,16 @@
 class Solution {
 public:
     void moveZeroes(vector<int>& nums) {
- int nonZeroPos=0;
-
+        int j=0;
         for(int i=0;i<nums.size();i++)
         {
             if(nums[i]!=0)
             {
-                nums[nonZeroPos]=nums[i];
-                nonZeroPos++;
-
+                swap(nums[i],nums[j]);
+                j++;
             }
         }
 
-        for(int i=nonZeroPos;i<nums.size();i++)
-        {
-            nums[i]=0;
-        }
-     
+        
     }
 };
